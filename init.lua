@@ -451,6 +451,7 @@ local servers = {
 	pyright = {},
 	clangd = {},
 	wgsl_analyzer = {},
+  rust_analyzer = {},
 	lua_ls = {
 		on_init = function(client)
 			client.server_capabilities.documentFormattingProvider = false -- Disable formatting (formatting is done by stylua)
@@ -519,9 +520,9 @@ local dap_virtual_text = require("nvim-dap-virtual-text")
 
 -- TODO(juan): figure out whether we are using debugpy correctly, becuase I do
 -- not think that we are here probably, we are just downloading it for nothing
-local debuggers = { "codelldb", "debugpy" }
+local debuggers = { "codelldb", "debugpy", "js-debug-adapter" }
 mason_dap.setup({
-	ensure_installed = {},
+	ensure_installed = debuggers,
 	automatic_installation = false,
 	handlers = {
 		function(config)
@@ -534,6 +535,8 @@ dapui.setup()
 
 -- python specific debugging
 require("dap-python").setup("debugpy-adapter")
+
+-- TODO(juan): add support for the js debug adapter (plus figure out how it is going to handle npm calls)
 
 dap.configurations.cpp = {
 	{
