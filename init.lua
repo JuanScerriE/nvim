@@ -392,6 +392,7 @@ do -- treesitter
 	})
 end
 
+-- markdown preview
 vim.pack.add({
 	"https://github.com/nvim-treesitter/nvim-treesitter",
 	"https://github.com/nvim-mini/mini.nvim", -- if you use the mini.nvim suite
@@ -401,6 +402,19 @@ vim.pack.add({
 })
 require("render-markdown").setup({
 	completions = { lsp = { enabled = true } },
+})
+
+-- image preview
+vim.pack.add({ "https://github.com/3rd/image.nvim" })
+require("image").setup({
+	backend = "kitty", -- or "ueberzug"
+	processor = "magick_cli", -- uses the ImageMagick CLI
+	integrations = {
+		markdown = {
+			enabled = true,
+			only_render_image_at_cursor = true,
+		},
+	},
 })
 
 -- mason.nvim
