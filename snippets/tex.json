@@ -1,0 +1,36 @@
+{
+	"TeX header": {
+		"prefix": ";;tex-hdr",
+		"body": [
+			"% !TEX encoding = UTF-8 Unicode",
+			"% !TEX root = main.tex",
+			"% LTeX: language=en-GB"
+		]
+	},
+	"Figure": {
+		"prefix": ";;fig",
+		"body": [
+			"\\begin{figure}",
+			"\t\\centering",
+			"\t\\includegraphics[width=$1]{$2}",
+			"\t\\caption{$3}",
+			"\\end{figure}"
+		]
+	},
+	"Environment": {
+		"prefix": ";;env",
+		"body": [
+			"\\begin{$1}",
+			"\t$2",
+			"\\end{$1}"
+		]
+	},
+	"Definition": {
+		"prefix": ";;def",
+		"body": [
+			"\\begin{definition}",
+			"\t$1",
+			"\\end{definition}"
+		]
+	}
+}

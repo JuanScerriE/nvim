@@ -101,13 +101,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
 			return
 		end
 
-		if name == "LuaSnip" then
-			if vim.fn.has("win32") ~= 1 and vim.fn.executable("make") == 1 then
-				run_build(name, { "make", "install_jsregexp" }, ev.data.path)
-			end
-			return
-		end
-
 		if name == "nvim-treesitter" then
 			if not ev.data.active then
 				vim.cmd.packadd("nvim-treesitter")
@@ -165,12 +158,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "gri", fzf.lsp_implementations, { buffer = buf, desc = "JS:goto implementation" })
 		vim.keymap.set("n", "grd", fzf.lsp_definitions, { buffer = buf, desc = "JS:goto definition" }) -- <C-t> to go back
 		vim.keymap.set("n", "gO", fzf.lsp_document_symbols, { buffer = buf, desc = "JS:open document symbols" })
-		vim.keymap.set(
-			"n",
-			"gW",
-			fzf.lsp_live_workspace_symbols,
-			{ buffer = buf, desc = "JS:open workspace symbols" }
-		)
+		vim.keymap.set("n", "gW", fzf.lsp_live_workspace_symbols, { buffer = buf, desc = "JS:open workspace symbols" })
 		vim.keymap.set("n", "grt", fzf.lsp_typedefs, { buffer = buf, desc = "JS:goto type Definition" })
 	end,
 })
@@ -214,11 +202,8 @@ end
 vim.pack.add({ gh("lervag/vimtex") })
 
 do -- lsp config
-	vim.pack.add({ { src = gh("L3MON4D3/LuaSnip"), version = vim.version.range("2.*") } })
-	require("luasnip").setup({})
-
+	-- picked up automatically by blink.cmp's snippets source
 	vim.pack.add({ gh("rafamadriz/friendly-snippets") })
-	require("luasnip.loaders.from_vscode").lazy_load()
 
 	vim.pack.add({ { src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") } })
 	require("blink.cmp").setup({
@@ -235,7 +220,8 @@ do -- lsp config
 		sources = {
 			default = { "lsp", "path", "snippets" },
 		},
-		snippets = { preset = "luasnip" },
+		-- uses the built-in `vim.snippet`; custom snippets live in `snippets/<filetype>.json`
+		snippets = { preset = "default" },
 
 		-- see `:help blink-cmp-config-fuzzy` for more information
 		fuzzy = { implementation = "prefer_rust_with_warning" },
