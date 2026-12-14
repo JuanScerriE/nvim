@@ -281,21 +281,22 @@ do -- treesitter
 	})
 	require("nvim-treesitter").setup({
 		install_dir = vim.fn.stdpath("data") .. "/site",
+		ensure_installed = {
+			"rust",
+			"c",
+			"cpp",
+			"html",
+			"javascript",
+			"typescript",
+			"python",
+			"go",
+			"zig",
+			"svelte",
+			"wgsl",
+		},
+		auto_install = false,
 	})
 	require("nvim-treesitter.config")
-	require("nvim-treesitter").install({
-		"rust",
-		"c",
-		"cpp",
-		"html",
-		"javascript",
-		"typescript",
-		"python",
-		"go",
-		"zig",
-		"svelte",
-		"wgsl",
-	})
 
 	-- TODO: see if needs to be updated
 	local function treesitter_try_attach(buf, language)
@@ -347,9 +348,12 @@ do -- treesitter
 				treesitter_try_attach(buf, language)
 			elseif vim.tbl_contains(available_parsers, language) then
 				-- If a parser is available in `nvim-treesitter`, auto-install it and enable it after the installation is done
-				require("nvim-treesitter").install(language):await(function()
-					treesitter_try_attach(buf, language)
-				end)
+				local os_name = vim.loop.os_uname().sysname
+				if os_name ~= "Windows_NT" then
+					require("nvim-treesitter").install(language):await(function()
+						treesitter_try_attach(buf, language)
+					end)
+				end
 			else
 				-- Try to enable treesitter features in case the parser exists but is not available from `nvim-treesitter`
 				treesitter_try_attach(buf, language)
@@ -588,7 +592,10 @@ end
 
 vim.list_extend(ensure_installed, debuggers)
 
-require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
+require("mason-tool-installer").setup({
+	run_on_start = false,
+	ensure_installed = ensure_installed,
+})
 
 vim.cmd.colorscheme("retrobox")
 
