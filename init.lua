@@ -161,7 +161,12 @@ if vim.uv.os_uname().sysname ~= "Windows_NT" then
 			vim.keymap.set("n", "gri", fzf.lsp_implementations, { buffer = buf, desc = "JS:goto implementation" })
 			vim.keymap.set("n", "grd", fzf.lsp_definitions, { buffer = buf, desc = "JS:goto definition" }) -- <C-t> to go back
 			vim.keymap.set("n", "gO", fzf.lsp_document_symbols, { buffer = buf, desc = "JS:open document symbols" })
-			vim.keymap.set("n", "gW", fzf.lsp_live_workspace_symbols, { buffer = buf, desc = "JS:open workspace symbols" })
+			vim.keymap.set(
+				"n",
+				"gW",
+				fzf.lsp_live_workspace_symbols,
+				{ buffer = buf, desc = "JS:open workspace symbols" }
+			)
 			vim.keymap.set("n", "grt", fzf.lsp_typedefs, { buffer = buf, desc = "JS:goto type Definition" })
 		end,
 	})
@@ -242,7 +247,12 @@ else
 			vim.keymap.set("n", "gri", lsp("implementation"), { buffer = buf, desc = "JS:goto implementation" })
 			vim.keymap.set("n", "grd", lsp("definition"), { buffer = buf, desc = "JS:goto definition" }) -- <C-t> to go back
 			vim.keymap.set("n", "gO", lsp("document_symbol"), { buffer = buf, desc = "JS:open document symbols" })
-			vim.keymap.set("n", "gW", lsp("workspace_symbol_live"), { buffer = buf, desc = "JS:open workspace symbols" })
+			vim.keymap.set(
+				"n",
+				"gW",
+				lsp("workspace_symbol_live"),
+				{ buffer = buf, desc = "JS:open workspace symbols" }
+			)
 			vim.keymap.set("n", "grt", lsp("type_definition"), { buffer = buf, desc = "JS:goto type Definition" })
 		end,
 	})
