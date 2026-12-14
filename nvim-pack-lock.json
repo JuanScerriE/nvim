@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "LuaSnip": {
-      "rev": "642b0c595e11608b4c18219e93b88d7637af27bc",
-      "src": "https://github.com/L3MON4D3/LuaSnip"
-    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",
@@ -22,7 +18,7 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "fzf-lua": {
-      "rev": "95fc5ce26f6be47d54817574589f91c3306dbbe2",
+      "rev": "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "image.nvim": {
@@ -46,12 +42,8 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "074335cd1d1877d67b4458c3b6a149bb606bfe75",
+      "rev": "98aa0d6f01bc3f25f6849fbfccbf5c9644803ce3",
       "src": "https://github.com/nvim-mini/mini.nvim"
-    },
-    "minuet-ai.nvim": {
-      "rev": "cf9364bf6ad6168d21227d15ca2d6dd578895eec",
-      "src": "https://github.com/milanglacier/minuet-ai.nvim"
     },
     "nvim-autopairs": {
       "rev": "430522f95fe4fb7c511ec64f8c1a90cc6a66c05c",
@@ -74,7 +66,7 @@
       "src": "https://github.com/theHamsta/nvim-dap-virtual-text"
     },
     "nvim-lspconfig": {
-      "rev": "6b6f65de414c5e5962ce4f68e2a73bb4affcf334",
+      "rev": "be6090fa2c89e96c41a57daa7831e4061550ed2c",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
