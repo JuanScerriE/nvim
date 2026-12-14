@@ -130,47 +130,129 @@ vim.pack.add({ gh("stevearc/oil.nvim") })
 require("oil").setup()
 vim.keymap.set("n", "-", "<cmd>Oil<cr>", { desc = "JS:open parent directory" })
 
-vim.pack.add({ gh("ibhagwan/fzf-lua") })
-local fzf = require("fzf-lua")
-fzf.setup({})
-fzf.register_ui_select()
+-- fuzzy finder: fzf-lua needs the fzf binary, which is unavailable on Windows
+-- machines, so use mini.pick (pure Lua) there instead
+if vim.uv.os_uname().sysname ~= "Windows_NT" then
+	vim.pack.add({ gh("ibhagwan/fzf-lua") })
+	local fzf = require("fzf-lua")
+	fzf.setup({})
+	fzf.register_ui_select()
 
-vim.keymap.set("n", "<leader>fm", fzf.marks, { desc = "JS:find marks" })
-vim.keymap.set("n", "<leader>fh", fzf.helptags, { desc = "JS:find help" })
-vim.keymap.set("n", "<leader>fk", fzf.keymaps, { desc = "JS:find keymaps" })
-vim.keymap.set("n", "<leader>ff", fzf.files, { desc = "JS:find files" })
-vim.keymap.set("n", "<leader>fs", fzf.builtin, { desc = "JS:find select picker" })
-vim.keymap.set("n", "<leader>fw", fzf.grep_cword, { desc = "JS:find current word" })
-vim.keymap.set("v", "<leader>fw", fzf.grep_visual, { desc = "JS:find selection" })
-vim.keymap.set("n", "<leader>fg", fzf.live_grep, { desc = "JS:find by grep" })
-vim.keymap.set("n", "<leader>fd", fzf.diagnostics_workspace, { desc = "JS:find diagnostics" })
-vim.keymap.set("n", "<leader>fr", fzf.resume, { desc = "JS:find resume" })
-vim.keymap.set("n", "<leader>f.", fzf.oldfiles, { desc = 'JS:find recent files ("." for repeat)' })
-vim.keymap.set("n", "<leader>fc", fzf.commands, { desc = "JS:find commands" })
-vim.keymap.set("n", "<leader><leader>", fzf.buffers, { desc = "JS:find existing buffers" })
+	vim.keymap.set("n", "<leader>fm", fzf.marks, { desc = "JS:find marks" })
+	vim.keymap.set("n", "<leader>fh", fzf.helptags, { desc = "JS:find help" })
+	vim.keymap.set("n", "<leader>fk", fzf.keymaps, { desc = "JS:find keymaps" })
+	vim.keymap.set("n", "<leader>ff", fzf.files, { desc = "JS:find files" })
+	vim.keymap.set("n", "<leader>fs", fzf.builtin, { desc = "JS:find select picker" })
+	vim.keymap.set("n", "<leader>fw", fzf.grep_cword, { desc = "JS:find current word" })
+	vim.keymap.set("v", "<leader>fw", fzf.grep_visual, { desc = "JS:find selection" })
+	vim.keymap.set("n", "<leader>fg", fzf.live_grep, { desc = "JS:find by grep" })
+	vim.keymap.set("n", "<leader>fd", fzf.diagnostics_workspace, { desc = "JS:find diagnostics" })
+	vim.keymap.set("n", "<leader>fr", fzf.resume, { desc = "JS:find resume" })
+	vim.keymap.set("n", "<leader>f.", fzf.oldfiles, { desc = 'JS:find recent files ("." for repeat)' })
+	vim.keymap.set("n", "<leader>fc", fzf.commands, { desc = "JS:find commands" })
+	vim.keymap.set("n", "<leader><leader>", fzf.buffers, { desc = "JS:find existing buffers" })
 
-vim.api.nvim_create_autocmd("LspAttach", {
-	group = vim.api.nvim_create_augroup("fzf-lsp-attach", { clear = true }),
-	callback = function(event)
-		local buf = event.buf
+	vim.api.nvim_create_autocmd("LspAttach", {
+		group = vim.api.nvim_create_augroup("fzf-lsp-attach", { clear = true }),
+		callback = function(event)
+			local buf = event.buf
 
-		vim.keymap.set("n", "grr", fzf.lsp_references, { buffer = buf, desc = "JS:goto references" })
-		vim.keymap.set("n", "gri", fzf.lsp_implementations, { buffer = buf, desc = "JS:goto implementation" })
-		vim.keymap.set("n", "grd", fzf.lsp_definitions, { buffer = buf, desc = "JS:goto definition" }) -- <C-t> to go back
-		vim.keymap.set("n", "gO", fzf.lsp_document_symbols, { buffer = buf, desc = "JS:open document symbols" })
-		vim.keymap.set("n", "gW", fzf.lsp_live_workspace_symbols, { buffer = buf, desc = "JS:open workspace symbols" })
-		vim.keymap.set("n", "grt", fzf.lsp_typedefs, { buffer = buf, desc = "JS:goto type Definition" })
-	end,
-})
-
-vim.keymap.set("n", "<leader>/", function()
-	fzf.blines({
-		previewer = false,
-		winopts = { height = 0.4, width = 0.6, row = 0.4 },
+			vim.keymap.set("n", "grr", fzf.lsp_references, { buffer = buf, desc = "JS:goto references" })
+			vim.keymap.set("n", "gri", fzf.lsp_implementations, { buffer = buf, desc = "JS:goto implementation" })
+			vim.keymap.set("n", "grd", fzf.lsp_definitions, { buffer = buf, desc = "JS:goto definition" }) -- <C-t> to go back
+			vim.keymap.set("n", "gO", fzf.lsp_document_symbols, { buffer = buf, desc = "JS:open document symbols" })
+			vim.keymap.set("n", "gW", fzf.lsp_live_workspace_symbols, { buffer = buf, desc = "JS:open workspace symbols" })
+			vim.keymap.set("n", "grt", fzf.lsp_typedefs, { buffer = buf, desc = "JS:goto type Definition" })
+		end,
 	})
-end, { desc = "JS:fuzzily search in current buffer" })
 
-vim.keymap.set("n", "<leader>f/", fzf.lines, { desc = "JS:find in open buffers" })
+	vim.keymap.set("n", "<leader>/", function()
+		fzf.blines({
+			previewer = false,
+			winopts = { height = 0.4, width = 0.6, row = 0.4 },
+		})
+	end, { desc = "JS:fuzzily search in current buffer" })
+
+	vim.keymap.set("n", "<leader>f/", fzf.lines, { desc = "JS:find in open buffers" })
+else
+	vim.pack.add({ "https://github.com/nvim-mini/mini.nvim" })
+	local pick = require("mini.pick")
+	local extra = require("mini.extra")
+	pick.setup({})
+	extra.setup({})
+	vim.ui.select = pick.ui_select
+
+	-- grep_live needs rg or git; otherwise fall back to a prompted grep
+	local live_grep = function()
+		if vim.fn.executable("rg") == 1 or vim.fn.executable("git") == 1 then
+			pick.builtin.grep_live()
+		else
+			pick.builtin.grep()
+		end
+	end
+
+	local grep_visual = function()
+		local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = vim.fn.mode() })
+		vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "nx", false)
+		pick.builtin.grep({ pattern = table.concat(lines, "\n"), method = "plain" })
+	end
+
+	vim.keymap.set("n", "<leader>fm", extra.pickers.marks, { desc = "JS:find marks" })
+	vim.keymap.set("n", "<leader>fh", pick.builtin.help, { desc = "JS:find help" })
+	vim.keymap.set("n", "<leader>fk", extra.pickers.keymaps, { desc = "JS:find keymaps" })
+	vim.keymap.set("n", "<leader>ff", pick.builtin.files, { desc = "JS:find files" })
+	vim.keymap.set("n", "<leader>fs", function()
+		local names = vim.tbl_keys(pick.registry)
+		table.sort(names)
+		pick.start({
+			source = {
+				items = names,
+				name = "Pickers",
+				choose = function(name)
+					vim.schedule(function()
+						pick.registry[name]()
+					end)
+				end,
+			},
+		})
+	end, { desc = "JS:find select picker" })
+	vim.keymap.set("n", "<leader>fw", function()
+		pick.builtin.grep({ pattern = vim.fn.expand("<cword>"), method = "plain" })
+	end, { desc = "JS:find current word" })
+	vim.keymap.set("v", "<leader>fw", grep_visual, { desc = "JS:find selection" })
+	vim.keymap.set("n", "<leader>fg", live_grep, { desc = "JS:find by grep" })
+	vim.keymap.set("n", "<leader>fd", extra.pickers.diagnostic, { desc = "JS:find diagnostics" })
+	vim.keymap.set("n", "<leader>fr", pick.builtin.resume, { desc = "JS:find resume" })
+	vim.keymap.set("n", "<leader>f.", extra.pickers.oldfiles, { desc = 'JS:find recent files ("." for repeat)' })
+	vim.keymap.set("n", "<leader>fc", extra.pickers.commands, { desc = "JS:find commands" })
+	vim.keymap.set("n", "<leader><leader>", pick.builtin.buffers, { desc = "JS:find existing buffers" })
+
+	local lsp = function(scope)
+		return function()
+			extra.pickers.lsp({ scope = scope })
+		end
+	end
+
+	vim.api.nvim_create_autocmd("LspAttach", {
+		group = vim.api.nvim_create_augroup("mini-pick-lsp-attach", { clear = true }),
+		callback = function(event)
+			local buf = event.buf
+
+			vim.keymap.set("n", "grr", lsp("references"), { buffer = buf, desc = "JS:goto references" })
+			vim.keymap.set("n", "gri", lsp("implementation"), { buffer = buf, desc = "JS:goto implementation" })
+			vim.keymap.set("n", "grd", lsp("definition"), { buffer = buf, desc = "JS:goto definition" }) -- <C-t> to go back
+			vim.keymap.set("n", "gO", lsp("document_symbol"), { buffer = buf, desc = "JS:open document symbols" })
+			vim.keymap.set("n", "gW", lsp("workspace_symbol_live"), { buffer = buf, desc = "JS:open workspace symbols" })
+			vim.keymap.set("n", "grt", lsp("type_definition"), { buffer = buf, desc = "JS:goto type Definition" })
+		end,
+	})
+
+	vim.keymap.set("n", "<leader>/", function()
+		extra.pickers.buf_lines({ scope = "current" })
+	end, { desc = "JS:fuzzily search in current buffer" })
+
+	vim.keymap.set("n", "<leader>f/", extra.pickers.buf_lines, { desc = "JS:find in open buffers" })
+end
 
 vim.pack.add({ gh("j-hui/fidget.nvim") })
 require("fidget").setup({})
