@@ -689,7 +689,7 @@ require("mason-tool-installer").setup({
 	ensure_installed = ensure_installed,
 })
 
-vim.cmd.colorscheme("retrobox")
+-- vim.cmd.colorscheme("retrobox")
 
 function BufferFileType()
 	vim.print(string.format("buffer filetype: '%s'", vim.o.filetype))
